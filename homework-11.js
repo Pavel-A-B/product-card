@@ -1,51 +1,54 @@
-// Уровень 1
-const footerForm = document.querySelector(".footer__form");
-footerForm.addEventListener("submit", (event) => {
+import { Form } from "./Form.js";
+import { Modal } from "./Modal.js";
+
+const footerForm = document.getElementById("footer__form");
+const footerInput = document.getElementById("foter_input");
+
+footerForm.addEventListener("submit", function (event) {
   event.preventDefault();
-  const form = event.target;
-  const formData = new FormData(form);
-  const data = Object.fromEntries(formData.entries());
-  console.log(data);
-});
+  const emailValue = footerInput.value.trim();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Уровень 2
-const registrationBtn = document.querySelector('.registrationBtn');
-const modal = document.querySelector('.modal');
-const overlay = document.querySelector('.overlay');
-const closeBtn = document.querySelector('.modal__close');
-const registrationForm = document.querySelector('.modal__form');
-
-let user;
-
-registrationBtn.addEventListener('click', () => {
-  modal.classList.add('modal-showed');
-  overlay.classList.add('modal-showed');
-});
-
-closeBtn.addEventListener('click', () => {
-  modal.classList.remove('modal-showed');
-  overlay.classList.remove('modal-showed');
-});
-
-registrationForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-
-  const password = registrationForm.password.value;
-  const repeatPassword = registrationForm.repeatPassword.value;
-
-  if (!registrationForm.checkValidity() || password !== repeatPassword) {
-    alert('Регистрация отклонена. Пароли не совпадают. Проверьте правильность заполнения формы.');
-    return;
+  if (!emailRegex.test(emailValue)) {
+    alert("Некорректный формат email");
   }
 
-  const formData = new FormData(registrationForm);
-  const data = Object.fromEntries(formData.entries());
-  data.createdOn = new Date();
+  console.log({ email: emailValue });
+  footerForm.reset();
+});
 
-  user = data;
+let user = null;
+
+const regModal = new Modal("modal");
+const regForm = new Form("modal__form");
+const registrationBtn = document.querySelector(".registrationBtn");
+const overlay = document.querySelector(".overlay");
+
+registrationBtn.addEventListener("click", () => {
+  regModal.open();
+});
+
+overlay.addEventListener('click', () => {
+  regModal.close();
+  regForm.reset();
+});
+
+regForm.form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  if (!regForm.isValid()) {
+    alert("Пожалуйста, заполните все поля корректно.");
+  }
+
+  const values = regForm.getValues();
+
+  const userData = { ...values };
+  delete userData.repeatPassword;
+  userData.createdOn = new Date();
+
+  user = userData;
+
   console.log(user);
-
-  modal.classList.remove('modal-showed');
-  overlay.classList.remove('modal-showed');
-  registrationForm.reset();
+  alert("Регистрация успешно завершена");
+  regForm.reset();
+  regModal.close();
 });

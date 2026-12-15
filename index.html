@@ -68,13 +68,14 @@
         </div>
         <div class="footer__column footer__center">
           <p class="subscribe-us">Подпишись на наши акции:</p>
-          <form class="footer__form">
+          <form class="footer__form" id="footer__form">
             <input
               name="email"
               type="email"
               required
               placeholder="Введи Email..."
               class="email__input"
+              id="foter_input"
             />
             <button type="submit" class="footer__submit">Подписаться</button>
           </form>
@@ -89,8 +90,8 @@
         </nav>
       </div>
       <button type="button" class="registrationBtn">Регистрация</button>
-      <div class="overlay"></div>
-      <div class="modal">
+      <div class="overlay" id="overlay"></div>
+      <div class="modal" id="modal">
         <button class="modal__close">
           <img
             style="width: 20px; height: 20px"
@@ -99,7 +100,7 @@
           />
         </button>
         <h2 class="modal__title">Регистрация</h2>
-        <form class="modal__form">
+        <form class="modal__form" id="modal__form">
           <p>Имя</p>
           <input
             type="text"
@@ -150,11 +151,7 @@
       </div>
     </footer>
 
-    <script src="main.js"></script>
-    <script src="homework-7.js"></script>
-    <script src="homework-8.js"></script>
-    <script type="module" src="homework-9.js"></script>
-    <script type="module" src="homework-10.js"></script>
-    <script type="module" src="homework-11.js"></script>
+    <script type="module" src= "main.js"></script>
+    
   </body>
 </html>
