@@ -72,3 +72,4 @@ const exampleOfComments = [
 ];
 
 export default exampleOfComments;
+

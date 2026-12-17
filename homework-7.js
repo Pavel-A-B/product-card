@@ -22,8 +22,10 @@ checkLight(300000);
 
 let tovar = {
   name: "car",
-  summa: (cost = 100),
+  summa: 100,
 };
+
+const cost = tovar.summa;
 
 const buyTovar = (cash) => {
   if (cash > cost) {
@@ -31,7 +33,7 @@ const buyTovar = (cash) => {
   } else if (cash === cost) {
     console.log("А бензин на какие деньги?!!!!!!!!!!!!!!!!!!!!!");
   } else {
-    lack = cost - cash;
+   const lack = cost - cash;
     console.log(`Вам не хватает ${lack}. Пополните баланс`);
   }
 };
