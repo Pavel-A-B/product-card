@@ -28,7 +28,7 @@ registrationBtn.addEventListener("click", () => {
   regModal.open();
 });
 
-overlay.addEventListener('click', () => {
+overlay.addEventListener("click", () => {
   regModal.close();
   regForm.reset();
 });

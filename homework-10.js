@@ -23,7 +23,8 @@ const getProductList = () => {
   productList.slice(0, limit).forEach((product) => {
     const productClone = productTemplate.content.cloneNode(true);
     console.log(productClone);
-    productClone.querySelector(".card__img").src = commonImgPath + product.img;
+    productClone.querySelector(".card__img").src =
+      `${commonImgPath}${product.img}${product.imgFormat}`;
     productClone.querySelector(".card__specific").textContent =
       product.specific;
     productClone.querySelector(".card__name").textContent = product.name;
@@ -35,7 +36,8 @@ const getProductList = () => {
       compound__li.textContent = compound;
       compounds.appendChild(compound__li);
     });
-    productClone.querySelector(".card__price span").textContent = product.price;
+    productClone.querySelector(".card__price span").textContent =
+      `${product.price} ${product.currency}`;
     productTemplateList.appendChild(productClone);
   });
 };
